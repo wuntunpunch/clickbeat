@@ -1,0 +1,80 @@
+---
+import Layout from '../layouts/Layout.astro';
+import MetronomeIsland from '../components/MetronomeIsland.astro';
+---
+
+<Layout
+  title="clickbeat — free online metronome"
+  description="Lightweight free online metronome with tap tempo. Hear and see the beat—practice in your browser at clickbeat.app."
+  canonicalPath="/"
+>
+  <header
+    class="border-b border-cys-blue/30 bg-cys-void/85 backdrop-blur-md"
+  >
+    <div
+      class="mx-auto flex max-w-3xl flex-col gap-1 px-4 py-6 md:flex-row md:items-end md:justify-between md:py-8"
+    >
+      <div>
+        <p class="text-xs font-semibold tracking-[0.25em] text-cys-sky uppercase">
+          clickbeat.app
+        </p>
+        <h1 class="mt-2 text-3xl font-semibold tracking-tight text-cys-mist md:text-4xl">
+          Online metronome
+        </h1>
+      </div>
+      <nav class="flex flex-wrap gap-x-4 gap-y-2 text-sm text-cys-slate">
+        <a class="hover:text-cys-frost" href="/tap-tempo/">Tap tempo</a>
+        <a class="hover:text-cys-frost" href="/guides/what-is-bpm/">What is BPM?</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="mx-auto max-w-3xl px-4 pt-6 pb-12 md:pt-8 md:pb-16">
+    <MetronomeIsland />
+
+    <p
+      class="mx-auto mt-8 max-w-prose text-center text-lg leading-relaxed text-cys-muted md:text-xl"
+    >
+      A simple, accurate <strong class="font-medium text-cys-frost">free metronome</strong> for
+      practice—steady clicks with Web Audio timing, a clear visual pulse, and tap-to-tempo.
+    </p>
+
+    <section
+      class="mx-auto mt-12 max-w-prose space-y-4 text-sm leading-relaxed text-cys-slate md:mt-14"
+      aria-labelledby="about-heading"
+    >
+      <h2 id="about-heading" class="text-base font-semibold text-cys-frost">
+        Practice without friction
+      </h2>
+      <p>
+        Use <strong class="text-cys-muted">Start</strong> after adjusting BPM, or drag the slider.
+        Tap the dashed pad several times in time with a song or your natural pulse—clickbeat estimates
+        tempo from your taps. Spacebar starts and stops when you are not typing in a field.
+      </p>
+      <p>
+        Want the same tool on a dedicated URL? Try the
+        <a class="text-cys-sky underline-offset-2 hover:text-cys-frost hover:underline" href="/tap-tempo/"
+          >tap tempo metronome</a
+        > page. New to tempo numbers? Read
+        <a class="text-cys-sky underline-offset-2 hover:text-cys-frost hover:underline" href="/guides/what-is-bpm/"
+          >what BPM means</a
+        >.
+      </p>
+    </section>
+  </main>
+
+  <footer
+    class="border-t border-cys-graphite py-10 text-center text-xs text-cys-slate"
+  >
+    <p>clickbeat — online metronome for musicians</p>
+    <p class="mt-2">
+      Built by
+      <a
+        href="https://colinyoung.scot"
+        class="text-cys-muted underline-offset-2 hover:text-cys-sky hover:underline"
+        rel="noopener noreferrer"
+        >colinyoung.scot</a
+      >
+    </p>
+  </footer>
+</Layout>

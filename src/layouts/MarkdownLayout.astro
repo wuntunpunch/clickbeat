@@ -1,0 +1,40 @@
+---
+import Layout from './Layout.astro';
+
+const { title, description, canonicalPath } = Astro.props;
+---
+
+<Layout title={title} description={description} canonicalPath={canonicalPath}>
+  <main class="mx-auto max-w-3xl px-4 py-12 md:py-16">
+    <a
+      href="/"
+      class="mb-10 inline-block text-sm text-cys-sky underline-offset-4 hover:text-cys-frost hover:underline"
+    >
+      ← clickbeat
+    </a>
+    <article
+      class="guide-content mx-auto max-w-prose space-y-4 leading-relaxed text-cys-muted"
+    >
+      <slot />
+    </article>
+  </main>
+
+  <footer
+    class="border-t border-cys-graphite py-10 text-center text-xs text-cys-slate"
+  >
+    <p>
+      <a class="text-cys-sky/90 hover:text-cys-frost hover:underline" href="/"
+        >← clickbeat</a
+      >
+    </p>
+    <p class="mt-2">
+      Built by
+      <a
+        href="https://colinyoung.scot"
+        class="text-cys-muted underline-offset-2 hover:text-cys-sky hover:underline"
+        rel="noopener noreferrer"
+        >colinyoung.scot</a
+      >
+    </p>
+  </footer>
+</Layout>

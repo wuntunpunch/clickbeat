@@ -1,0 +1,127 @@
+import { createMetronome, MAX_BPM, MIN_BPM } from './engine';
+import { createTapTempo } from './tapTempo';
+
+const BPM_NUDGE = 5;
+
+function syncBpmDisplay(
+  input: HTMLInputElement,
+  slider: HTMLInputElement,
+  label: HTMLElement,
+  value: number,
+) {
+  input.value = String(value);
+  slider.value = String(value);
+  label.textContent = String(value);
+}
+
+export function mountMetronome(root: HTMLElement) {
+  const btnToggle = root.querySelector<HTMLButtonElement>('[data-action="toggle"]')!;
+  const btnMinus = root.querySelector<HTMLButtonElement>('[data-action="bpm-minus"]')!;
+  const btnPlus = root.querySelector<HTMLButtonElement>('[data-action="bpm-plus"]')!;
+  const bpmInput = root.querySelector<HTMLInputElement>('[data-field="bpm-input"]')!;
+  const bpmSlider = root.querySelector<HTMLInputElement>('[data-field="bpm-slider"]')!;
+  const bpmLabel = root.querySelector<HTMLElement>('[data-field="bpm-label"]')!;
+  const tapPad = root.querySelector<HTMLElement>('[data-action="tap"]')!;
+  const tapHint = root.querySelector<HTMLElement>('[data-field="tap-hint"]')!;
+  const pulse = root.querySelector<HTMLElement>('[data-beat-visual]')!;
+
+  const tap = createTapTempo({ minBpm: MIN_BPM, maxBpm: MAX_BPM });
+
+  const triggerPulse = () => {
+    pulse.classList.remove('cb-beat');
+    requestAnimationFrame(() => {
+      pulse.classList.add('cb-beat');
+    });
+  };
+
+  const engine = createMetronome({
+    onBeat() {
+      triggerPulse();
+    },
+  });
+
+  let bpm = engine.getBpm();
+  syncBpmDisplay(bpmInput, bpmSlider, bpmLabel, bpm);
+
+  const applyBpm = (next: number) => {
+    engine.setBpm(next);
+    bpm = engine.getBpm();
+    syncBpmDisplay(bpmInput, bpmSlider, bpmLabel, bpm);
+  };
+
+  const setRunningUi = (on: boolean) => {
+    btnToggle.textContent = on ? 'Stop' : 'Start';
+    btnToggle.setAttribute('aria-pressed', on ? 'true' : 'false');
+    root.dataset.running = on ? 'true' : 'false';
+  };
+
+  let running = false;
+  const toggle = async () => {
+    if (running) {
+      engine.stop();
+      running = false;
+      setRunningUi(false);
+      return;
+    }
+    await engine.start();
+    running = true;
+    setRunningUi(true);
+  };
+
+  btnToggle.addEventListener('click', () => {
+    void toggle();
+  });
+
+  bpmSlider.addEventListener('input', () => {
+    applyBpm(Number(bpmSlider.value));
+  });
+
+  bpmInput.addEventListener('change', () => {
+    applyBpm(Number(bpmInput.value));
+  });
+
+  btnMinus.addEventListener('click', () => {
+    applyBpm(bpm - BPM_NUDGE);
+  });
+
+  btnPlus.addEventListener('click', () => {
+    applyBpm(bpm + BPM_NUDGE);
+  });
+
+  let lastTapTouch = 0;
+  tapPad.addEventListener('pointerdown', (e) => {
+    if (e.pointerType === 'touch' || e.pointerType === 'pen') {
+      const now = performance.now();
+      if (now - lastTapTouch < 80) {
+        return;
+      }
+      lastTapTouch = now;
+    }
+    const est = tap.tap();
+    if (est != null) {
+      applyBpm(est);
+      tapHint.textContent = 'Keep tapping to refine';
+    } else {
+      tapHint.textContent = 'Tap again—need a few beats';
+    }
+  });
+
+  window.addEventListener('keydown', (e) => {
+    if (e.code !== 'Space') {
+      return;
+    }
+    const target = e.target;
+    if (
+      target instanceof HTMLInputElement ||
+      target instanceof HTMLTextAreaElement ||
+      (target instanceof HTMLElement && target.isContentEditable)
+    ) {
+      return;
+    }
+    if (document.activeElement === btnToggle) {
+      return;
+    }
+    e.preventDefault();
+    void toggle();
+  });
+}

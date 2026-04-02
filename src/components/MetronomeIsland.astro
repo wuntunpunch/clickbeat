@@ -1,0 +1,101 @@
+---
+---
+
+<div
+  id="metronome-app"
+  class="mx-auto w-full max-w-md rounded-2xl border border-cys-blue/35 bg-cys-navy/55 p-6 shadow-xl shadow-cys-void/45 backdrop-blur-sm"
+  data-running="false"
+>
+  <div class="flex flex-col items-center gap-8">
+    <div
+      data-beat-visual
+      aria-hidden="true"
+      class="cb-beat-target flex h-36 w-36 items-center justify-center rounded-full border-2 border-cys-sky/55 bg-gradient-to-br from-cys-sky/25 to-cys-blue/30 shadow-[0_0_40px_-8px_rgba(31,159,255,0.45)]"
+    >
+      <span class="text-sm font-medium tracking-widest text-cys-frost/95 uppercase"
+        >Beat</span
+      >
+    </div>
+
+    <div class="flex w-full flex-col gap-4">
+      <div class="flex items-center justify-center gap-3">
+        <button
+          type="button"
+          data-action="bpm-minus"
+          class="inline-flex h-11 min-w-[2.75rem] items-center justify-center rounded-lg border border-cys-graphite bg-cys-graphite px-3 text-lg font-medium text-cys-mist transition hover:border-cys-slate hover:bg-cys-navy focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-cys-sky"
+          aria-label="Decrease tempo by 5 BPM"
+        >
+          −
+        </button>
+        <label class="flex flex-col items-center gap-1">
+          <span class="text-xs font-medium tracking-wide text-cys-slate uppercase">
+            Tempo (BPM)
+          </span>
+          <span class="flex items-baseline gap-1">
+            <input
+              type="number"
+              data-field="bpm-input"
+              min="30"
+              max="300"
+              value="100"
+              aria-label="Tempo in beats per minute"
+              class="w-20 rounded-md border border-cys-graphite bg-cys-void px-2 py-1 text-center text-2xl font-semibold tabular-nums text-cys-frost focus-visible:border-cys-sky focus-visible:outline-none"
+            />
+            <span data-field="bpm-label" class="sr-only" aria-live="polite"></span>
+          </span>
+        </label>
+        <button
+          type="button"
+          data-action="bpm-plus"
+          class="inline-flex h-11 min-w-[2.75rem] items-center justify-center rounded-lg border border-cys-graphite bg-cys-graphite px-3 text-lg font-medium text-cys-mist transition hover:border-cys-slate hover:bg-cys-navy focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-cys-sky"
+          aria-label="Increase tempo by 5 BPM"
+        >
+          +
+        </button>
+      </div>
+
+      <div class="flex flex-col gap-2">
+        <input
+          type="range"
+          data-field="bpm-slider"
+          min="30"
+          max="300"
+          class="h-2 w-full cursor-pointer appearance-none rounded-full bg-cys-graphite accent-cys-sky"
+          aria-valuemin="30"
+          aria-valuemax="300"
+          aria-label="Tempo slider"
+        />
+      </div>
+
+      <button
+        type="button"
+        data-action="toggle"
+        aria-pressed="false"
+        class="h-12 w-full rounded-xl bg-cys-sky text-base font-semibold text-cys-void shadow-lg shadow-cys-sky/25 transition hover:bg-cys-frost focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-cys-frost"
+      >
+        Start
+      </button>
+
+      <div class="grid gap-2">
+        <p class="text-center text-xs text-cys-slate">Tap tempo</p>
+        <button
+          type="button"
+          data-action="tap"
+          touch-action="manipulation"
+          class="flex min-h-[4.5rem] w-full items-center justify-center rounded-xl border border-dashed border-cys-slate/70 bg-cys-void/60 text-sm text-cys-muted transition hover:border-cys-sky/55 hover:text-cys-frost active:bg-cys-navy/80 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-cys-sky"
+        >
+          <span data-field="tap-hint">Tap several times in rhythm</span>
+        </button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+  import { mountMetronome } from '../lib/metronome/mount';
+
+  const root = document.getElementById('metronome-app');
+  if (root) {
+    mountMetronome(root);
+  }
+</script>

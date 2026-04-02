@@ -1,0 +1,78 @@
+@import "tailwindcss";
+
+/* colinyoung.scot palette */
+@theme {
+  --color-cys-void: #1d1d1b;
+  --color-cys-graphite: #323232;
+  --color-cys-navy: #16344e;
+  --color-cys-blue: #0f4c82;
+  --color-cys-slate: #83a1bc;
+  --color-cys-sky: #1f9fff;
+  --color-cys-frost: #a5d9ff;
+  --color-cys-muted: #c6c6c6;
+  --color-cys-mist: #f6f6f6;
+}
+
+@layer utilities {
+  @keyframes cb-beat-scale {
+    0% {
+      transform: scale(1);
+      opacity: 0.88;
+    }
+    35% {
+      transform: scale(1.06);
+      opacity: 1;
+    }
+    100% {
+      transform: scale(1);
+      opacity: 0.88;
+    }
+  }
+
+  @keyframes cb-beat-fade {
+    0%,
+    100% {
+      opacity: 0.55;
+    }
+    40% {
+      opacity: 1;
+    }
+  }
+
+  .cb-beat {
+    animation: cb-beat-scale 0.16s ease-out;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .cb-beat {
+      animation: cb-beat-fade 0.16s ease-out;
+      transform: none !important;
+    }
+  }
+}
+
+@layer components {
+  .guide-content h1 {
+    @apply mb-6 text-3xl font-semibold tracking-tight text-cys-mist;
+  }
+
+  .guide-content h2 {
+    @apply mt-10 mb-3 text-xl font-semibold text-cys-mist;
+  }
+
+  .guide-content p {
+    @apply text-cys-muted;
+  }
+
+  .guide-content strong {
+    @apply font-medium text-cys-frost;
+  }
+
+  .guide-content a {
+    @apply text-cys-sky underline-offset-2 hover:text-cys-frost hover:underline;
+  }
+
+  .guide-content ul {
+    @apply list-disc space-y-2 pl-6 text-cys-muted;
+  }
+}
