@@ -2,8 +2,6 @@ import { createMetronome, MAX_BPM, MIN_BPM } from './engine';
 import { createTapTempo } from './tapTempo';
 import { releaseWakeLock, requestScreenWakeLock } from './wakeLock';
 
-const BPM_NUDGE = 5;
-
 function syncBpmDisplay(
   input: HTMLInputElement,
   slider: HTMLInputElement,
@@ -17,8 +15,10 @@ function syncBpmDisplay(
 
 export function mountMetronome(root: HTMLElement) {
   const btnToggle = root.querySelector<HTMLButtonElement>('[data-action="toggle"]')!;
-  const btnMinus = root.querySelector<HTMLButtonElement>('[data-action="bpm-minus"]')!;
-  const btnPlus = root.querySelector<HTMLButtonElement>('[data-action="bpm-plus"]')!;
+  const btnMinus5 = root.querySelector<HTMLButtonElement>('[data-action="bpm-minus-5"]')!;
+  const btnMinus1 = root.querySelector<HTMLButtonElement>('[data-action="bpm-minus-1"]')!;
+  const btnPlus1 = root.querySelector<HTMLButtonElement>('[data-action="bpm-plus-1"]')!;
+  const btnPlus5 = root.querySelector<HTMLButtonElement>('[data-action="bpm-plus-5"]')!;
   const bpmInput = root.querySelector<HTMLInputElement>('[data-field="bpm-input"]')!;
   const bpmSlider = root.querySelector<HTMLInputElement>('[data-field="bpm-slider"]')!;
   const bpmLabel = root.querySelector<HTMLElement>('[data-field="bpm-label"]')!;
@@ -29,17 +29,7 @@ export function mountMetronome(root: HTMLElement) {
 
   const tap = createTapTempo({ minBpm: MIN_BPM, maxBpm: MAX_BPM });
 
-  const triggerPulse = () => {
-    btnToggle.classList.remove('cb-beat');
-    void btnToggle.offsetWidth;
-    btnToggle.classList.add('cb-beat');
-  };
-
-  const engine = createMetronome({
-    onBeat() {
-      triggerPulse();
-    },
-  });
+  const engine = createMetronome();
 
   let bpm = engine.getBpm();
   syncBpmDisplay(bpmInput, bpmSlider, bpmLabel, bpm);
@@ -100,12 +90,20 @@ export function mountMetronome(root: HTMLElement) {
     applyBpm(Number(bpmInput.value));
   });
 
-  btnMinus.addEventListener('click', () => {
-    applyBpm(bpm - BPM_NUDGE);
+  btnMinus5.addEventListener('click', () => {
+    applyBpm(bpm - 5);
   });
 
-  btnPlus.addEventListener('click', () => {
-    applyBpm(bpm + BPM_NUDGE);
+  btnMinus1.addEventListener('click', () => {
+    applyBpm(bpm - 1);
+  });
+
+  btnPlus1.addEventListener('click', () => {
+    applyBpm(bpm + 1);
+  });
+
+  btnPlus5.addEventListener('click', () => {
+    applyBpm(bpm + 5);
   });
 
   let lastTapTouch = 0;

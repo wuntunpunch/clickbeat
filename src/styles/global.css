@@ -13,46 +13,6 @@
   --color-cys-mist: #f6f6f6;
 }
 
-@layer utilities {
-  /* Beat flash: glow + border only — no scale, so play/stop icons stay visually stable */
-  @keyframes cb-beat-glow {
-    0% {
-      box-shadow: 0 0 40px -8px rgba(31, 159, 255, 0.45);
-      border-color: rgba(31, 159, 255, 0.55);
-    }
-    40% {
-      box-shadow:
-        0 0 52px -2px rgba(31, 159, 255, 0.7),
-        0 0 28px 2px rgba(165, 217, 255, 0.28);
-      border-color: rgba(165, 217, 255, 0.85);
-    }
-    100% {
-      box-shadow: 0 0 40px -8px rgba(31, 159, 255, 0.45);
-      border-color: rgba(31, 159, 255, 0.55);
-    }
-  }
-
-  @keyframes cb-beat-ring {
-    0%,
-    100% {
-      border-color: rgba(31, 159, 255, 0.55);
-    }
-    50% {
-      border-color: rgba(165, 217, 255, 0.95);
-    }
-  }
-
-  .cb-beat-target.cb-beat {
-    animation: cb-beat-glow 0.18s ease-out;
-  }
-
-  @media (prefers-reduced-motion: reduce) {
-    .cb-beat-target.cb-beat {
-      animation: cb-beat-ring 0.18s ease-out;
-    }
-  }
-}
-
 @layer components {
   .guide-content h1 {
     @apply mb-6 text-3xl font-semibold tracking-tight text-cys-mist;

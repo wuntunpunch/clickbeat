@@ -10,11 +10,10 @@
     <button
       type="button"
       data-action="toggle"
-      data-beat-visual
       aria-pressed="false"
       aria-label="Start metronome"
       touch-action="manipulation"
-      class="cb-beat-target flex h-36 w-36 cursor-pointer items-center justify-center rounded-full border-2 border-cys-sky/55 bg-gradient-to-br from-cys-sky/25 to-cys-blue/30 text-cys-frost shadow-[0_0_40px_-8px_rgba(31,159,255,0.45)] transition-[box-shadow,border-color] active:scale-[0.98] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-cys-frost hover:shadow-[0_0_48px_-6px_rgba(31,159,255,0.55)]"
+      class="flex h-36 w-36 cursor-pointer items-center justify-center rounded-full border-2 border-cys-sky/55 bg-gradient-to-br from-cys-sky/25 to-cys-blue/30 text-cys-frost shadow-[0_0_40px_-8px_rgba(31,159,255,0.45)] transition-transform duration-150 active:scale-[0.98] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-cys-frost hover:shadow-[0_0_48px_-6px_rgba(31,159,255,0.55)]"
     >
       <span class="pointer-events-none relative flex items-center justify-center" aria-hidden="true">
         <svg
@@ -39,40 +38,64 @@
     </button>
 
     <div class="flex w-full flex-col gap-4">
-      <div class="flex items-center justify-center gap-3">
-        <button
-          type="button"
-          data-action="bpm-minus"
-          class="inline-flex h-11 min-w-[2.75rem] items-center justify-center rounded-lg border border-cys-graphite bg-cys-graphite px-3 text-lg font-medium text-cys-mist transition hover:border-cys-slate hover:bg-cys-navy focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-cys-sky"
-          aria-label="Decrease tempo by 5 BPM"
+      <div class="flex flex-col items-center gap-2">
+        <label
+          for="bpm-input"
+          class="cursor-pointer text-xs font-medium tracking-wide text-cys-slate uppercase"
         >
-          −
-        </button>
-        <label class="flex flex-col items-center gap-1">
-          <span class="text-xs font-medium tracking-wide text-cys-slate uppercase">
-            Tempo (BPM)
-          </span>
-          <span class="flex items-baseline gap-1">
+          Tempo (BPM)
+        </label>
+        <div
+          class="flex max-w-full flex-wrap items-stretch justify-center gap-2 sm:gap-2.5"
+          role="group"
+          aria-label="Tempo controls"
+        >
+          <button
+            type="button"
+            data-action="bpm-minus-5"
+            class="flex h-11 min-w-[2.5rem] shrink-0 items-center justify-center rounded-lg border border-cys-graphite bg-cys-graphite px-2 text-sm font-semibold tabular-nums text-cys-mist transition hover:border-cys-slate hover:bg-cys-navy focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-cys-sky sm:min-w-[2.75rem] sm:px-2.5 sm:text-base"
+            aria-label="Decrease tempo by 5 BPM"
+          >
+            −5
+          </button>
+          <button
+            type="button"
+            data-action="bpm-minus-1"
+            class="flex h-11 min-w-[2.5rem] shrink-0 items-center justify-center rounded-lg border border-cys-graphite bg-cys-graphite px-2 text-sm font-semibold tabular-nums text-cys-mist transition hover:border-cys-slate hover:bg-cys-navy focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-cys-sky sm:min-w-[2.75rem] sm:px-2.5 sm:text-base"
+            aria-label="Decrease tempo by 1 BPM"
+          >
+            −1
+          </button>
+          <span class="flex items-stretch">
             <input
+              id="bpm-input"
               type="number"
               data-field="bpm-input"
               min="30"
               max="300"
               value="100"
               aria-label="Tempo in beats per minute"
-              class="w-20 rounded-md border border-cys-graphite bg-cys-void px-2 py-1 text-center text-2xl font-semibold tabular-nums text-cys-frost focus-visible:border-cys-sky focus-visible:outline-none"
+              class="box-border flex h-11 w-[4.5rem] appearance-none items-center justify-center rounded-md border border-cys-graphite bg-cys-void px-2 text-center text-2xl font-semibold tabular-nums leading-none text-cys-frost [-moz-appearance:textfield] focus-visible:border-cys-sky focus-visible:outline-none [&::-webkit-inner-spin-button]:appearance-none [&::-webkit-outer-spin-button]:appearance-none sm:w-20"
             />
             <span data-field="bpm-label" class="sr-only" aria-live="polite"></span>
           </span>
-        </label>
-        <button
-          type="button"
-          data-action="bpm-plus"
-          class="inline-flex h-11 min-w-[2.75rem] items-center justify-center rounded-lg border border-cys-graphite bg-cys-graphite px-3 text-lg font-medium text-cys-mist transition hover:border-cys-slate hover:bg-cys-navy focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-cys-sky"
-          aria-label="Increase tempo by 5 BPM"
-        >
-          +
-        </button>
+          <button
+            type="button"
+            data-action="bpm-plus-1"
+            class="flex h-11 min-w-[2.5rem] shrink-0 items-center justify-center rounded-lg border border-cys-graphite bg-cys-graphite px-2 text-sm font-semibold tabular-nums text-cys-mist transition hover:border-cys-slate hover:bg-cys-navy focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-cys-sky sm:min-w-[2.75rem] sm:px-2.5 sm:text-base"
+            aria-label="Increase tempo by 1 BPM"
+          >
+            +1
+          </button>
+          <button
+            type="button"
+            data-action="bpm-plus-5"
+            class="flex h-11 min-w-[2.5rem] shrink-0 items-center justify-center rounded-lg border border-cys-graphite bg-cys-graphite px-2 text-sm font-semibold tabular-nums text-cys-mist transition hover:border-cys-slate hover:bg-cys-navy focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-cys-sky sm:min-w-[2.75rem] sm:px-2.5 sm:text-base"
+            aria-label="Increase tempo by 5 BPM"
+          >
+            +5
+          </button>
+        </div>
       </div>
 
       <div class="flex flex-col gap-2">

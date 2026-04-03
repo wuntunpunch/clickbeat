@@ -6,10 +6,6 @@ const MAX_BPM = 300;
 const SCHEDULE_AHEAD_SEC = 25;
 const TICK_MS = 100;
 
-export type MetronomeHooks = {
-  onBeat?: (beatIndex: number, when: number) => void;
-};
-
 export type MetronomeEngine = {
   getBpm: () => number;
   setBpm: (bpm: number) => void;
@@ -19,9 +15,7 @@ export type MetronomeEngine = {
   dispose: () => void;
 };
 
-export function createMetronome(
-  hooks: MetronomeHooks = {},
-): MetronomeEngine {
+export function createMetronome(): MetronomeEngine {
   let ctx: AudioContext | null = null;
   let playClick: ClickPlayer | null = null;
 
@@ -29,9 +23,6 @@ export function createMetronome(
   let running = false;
   /** Next beat time (audio clock) for scheduling oscillators. */
   let nextNoteTime = 0;
-  /** Next beat boundary for firing UI hooks in real time. */
-  let nextPulseAt = 0;
-  let pulseBeatIndex = 0;
   let intervalId: ReturnType<typeof setInterval> | null = null;
 
   const tick = () => {
@@ -46,19 +37,39 @@ export function createMetronome(
       playClick(nextNoteTime, false);
       nextNoteTime += spb;
     }
+  };
 
-    while (nextPulseAt <= t) {
-      hooks.onBeat?.(pulseBeatIndex, nextPulseAt);
-      pulseBeatIndex += 1;
-      nextPulseAt += spb;
+  /** Drop queued audio and realign clicks to the new BPM (same instant). */
+  const realignAfterTempoChange = () => {
+    if (!running || ctx == null) {
+      return;
     }
+    if (ctx.state !== 'closed') {
+      void ctx.close();
+    }
+    ctx = new AudioContext();
+    playClick = createClickPlayer(ctx);
+    void ctx.resume();
+    const lead = 0.05;
+    const t0 = ctx.currentTime + lead;
+    nextNoteTime = t0;
+    tick();
   };
 
   return {
     getBpm: () => bpm,
 
     setBpm(next: number) {
-      bpm = Math.max(MIN_BPM, Math.min(MAX_BPM, Math.round(next)));
+      const nextClamped = Math.max(
+        MIN_BPM,
+        Math.min(MAX_BPM, Math.round(next)),
+      );
+      const changed = nextClamped !== bpm;
+      bpm = nextClamped;
+      if (!changed || !running) {
+        return;
+      }
+      realignAfterTempoChange();
     },
 
     isRunning: () => running,
@@ -77,8 +88,6 @@ export function createMetronome(
       const lead = 0.05;
       const t0 = ctx.currentTime + lead;
       nextNoteTime = t0;
-      nextPulseAt = t0;
-      pulseBeatIndex = 0;
       tick();
       intervalId = setInterval(tick, TICK_MS);
     },
