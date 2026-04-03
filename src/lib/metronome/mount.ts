@@ -1,5 +1,6 @@
 import { createMetronome, MAX_BPM, MIN_BPM } from './engine';
 import { createTapTempo } from './tapTempo';
+import { releaseWakeLock, requestScreenWakeLock } from './wakeLock';
 
 const BPM_NUDGE = 5;
 
@@ -56,16 +57,33 @@ export function mountMetronome(root: HTMLElement) {
   };
 
   let running = false;
+  let wakeLock: WakeLockSentinel | null = null;
+
+  const syncWakeLock = async () => {
+    await releaseWakeLock(wakeLock);
+    wakeLock = null;
+    if (running && !document.hidden) {
+      wakeLock = await requestScreenWakeLock();
+    }
+  };
+
+  document.addEventListener('visibilitychange', () => {
+    void syncWakeLock();
+  });
+
   const toggle = async () => {
     if (running) {
       engine.stop();
       running = false;
+      await releaseWakeLock(wakeLock);
+      wakeLock = null;
       setRunningUi(false);
       return;
     }
     await engine.start();
     running = true;
     setRunningUi(true);
+    wakeLock = await requestScreenWakeLock();
   };
 
   btnToggle.addEventListener('click', () => {
