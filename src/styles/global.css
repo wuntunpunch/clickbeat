@@ -39,12 +39,17 @@
     }
   }
 
-  .cb-beat {
+  /* GPU layer + explicit combo so beat anim wins over button/base styles */
+  .cb-beat-target {
+    transform: translateZ(0);
+  }
+
+  .cb-beat-target.cb-beat {
     animation: cb-beat-scale 0.16s ease-out;
   }
 
   @media (prefers-reduced-motion: reduce) {
-    .cb-beat {
+    .cb-beat-target.cb-beat {
       animation: cb-beat-fade 0.16s ease-out;
       transform: none !important;
     }

@@ -24,15 +24,15 @@ export function mountMetronome(root: HTMLElement) {
   const bpmLabel = root.querySelector<HTMLElement>('[data-field="bpm-label"]')!;
   const tapPad = root.querySelector<HTMLElement>('[data-action="tap"]')!;
   const tapHint = root.querySelector<HTMLElement>('[data-field="tap-hint"]')!;
-  const pulse = root.querySelector<HTMLElement>('[data-beat-visual]')!;
+  const iconPlay = root.querySelector<SVGElement>('[data-icon="play"]')!;
+  const iconStop = root.querySelector<SVGElement>('[data-icon="stop"]')!;
 
   const tap = createTapTempo({ minBpm: MIN_BPM, maxBpm: MAX_BPM });
 
   const triggerPulse = () => {
-    pulse.classList.remove('cb-beat');
-    requestAnimationFrame(() => {
-      pulse.classList.add('cb-beat');
-    });
+    btnToggle.classList.remove('cb-beat');
+    void btnToggle.offsetWidth;
+    btnToggle.classList.add('cb-beat');
   };
 
   const engine = createMetronome({
@@ -51,9 +51,11 @@ export function mountMetronome(root: HTMLElement) {
   };
 
   const setRunningUi = (on: boolean) => {
-    btnToggle.textContent = on ? 'Stop' : 'Start';
     btnToggle.setAttribute('aria-pressed', on ? 'true' : 'false');
+    btnToggle.setAttribute('aria-label', on ? 'Stop metronome' : 'Start metronome');
     root.dataset.running = on ? 'true' : 'false';
+    iconPlay.classList.toggle('hidden', on);
+    iconStop.classList.toggle('hidden', !on);
   };
 
   let running = false;

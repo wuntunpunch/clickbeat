@@ -7,15 +7,36 @@
   data-running="false"
 >
   <div class="flex flex-col items-center gap-8">
-    <div
+    <button
+      type="button"
+      data-action="toggle"
       data-beat-visual
-      aria-hidden="true"
-      class="cb-beat-target flex h-36 w-36 items-center justify-center rounded-full border-2 border-cys-sky/55 bg-gradient-to-br from-cys-sky/25 to-cys-blue/30 shadow-[0_0_40px_-8px_rgba(31,159,255,0.45)]"
+      aria-pressed="false"
+      aria-label="Start metronome"
+      touch-action="manipulation"
+      class="cb-beat-target flex h-36 w-36 cursor-pointer items-center justify-center rounded-full border-2 border-cys-sky/55 bg-gradient-to-br from-cys-sky/25 to-cys-blue/30 text-cys-frost shadow-[0_0_40px_-8px_rgba(31,159,255,0.45)] transition-[box-shadow,transform] active:scale-[0.98] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-cys-frost hover:shadow-[0_0_48px_-6px_rgba(31,159,255,0.55)]"
     >
-      <span class="text-sm font-medium tracking-widest text-cys-frost/95 uppercase"
-        >Beat</span
-      >
-    </div>
+      <span class="pointer-events-none relative flex items-center justify-center" aria-hidden="true">
+        <svg
+          data-icon="play"
+          class="ml-1 h-16 w-16"
+          viewBox="0 0 24 24"
+          fill="currentColor"
+          aria-hidden="true"
+        >
+          <path d="M8 5v14l11-7L8 5z"></path>
+        </svg>
+        <svg
+          data-icon="stop"
+          class="absolute hidden h-14 w-14"
+          viewBox="0 0 24 24"
+          fill="currentColor"
+          aria-hidden="true"
+        >
+          <path d="M6 6h12v12H6V6z"></path>
+        </svg>
+      </span>
+    </button>
 
     <div class="flex w-full flex-col gap-4">
       <div class="flex items-center justify-center gap-3">
@@ -66,15 +87,6 @@
           aria-label="Tempo slider"
         />
       </div>
-
-      <button
-        type="button"
-        data-action="toggle"
-        aria-pressed="false"
-        class="h-12 w-full rounded-xl bg-cys-sky text-base font-semibold text-cys-void shadow-lg shadow-cys-sky/25 transition hover:bg-cys-frost focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-cys-frost"
-      >
-        Start
-      </button>
 
       <div class="grid gap-2">
         <p class="text-center text-xs text-cys-slate">Tap tempo</p>
