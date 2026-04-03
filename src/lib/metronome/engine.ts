@@ -22,8 +22,8 @@ export type MetronomeEngine = {
 export function createMetronome(
   hooks: MetronomeHooks = {},
 ): MetronomeEngine {
-  const ctx = new AudioContext();
-  const playClick: ClickPlayer = createClickPlayer(ctx);
+  let ctx: AudioContext | null = null;
+  let playClick: ClickPlayer | null = null;
 
   let bpm = 100;
   let running = false;
@@ -35,7 +35,7 @@ export function createMetronome(
   let intervalId: ReturnType<typeof setInterval> | null = null;
 
   const tick = () => {
-    if (!running) {
+    if (!running || ctx == null || playClick == null) {
       return;
     }
 
@@ -67,6 +67,11 @@ export function createMetronome(
       if (running) {
         return;
       }
+      if (ctx != null && ctx.state !== 'closed') {
+        void ctx.close();
+      }
+      ctx = new AudioContext();
+      playClick = createClickPlayer(ctx);
       await ctx.resume();
       running = true;
       const lead = 0.05;
@@ -87,11 +92,20 @@ export function createMetronome(
         clearInterval(intervalId);
         intervalId = null;
       }
+      if (ctx != null && ctx.state !== 'closed') {
+        void ctx.close();
+      }
+      ctx = null;
+      playClick = null;
     },
 
     dispose() {
       this.stop();
-      void ctx.close();
+      if (ctx != null && ctx.state !== 'closed') {
+        void ctx.close();
+      }
+      ctx = null;
+      playClick = null;
     },
   };
 }
