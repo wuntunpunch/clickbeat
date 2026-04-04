@@ -12,29 +12,15 @@
       data-action="toggle"
       aria-pressed="false"
       aria-label="Start metronome"
+      aria-pressed="false"
       touch-action="manipulation"
       class="flex h-36 w-36 cursor-pointer items-center justify-center rounded-full border-2 border-cys-sky/55 bg-gradient-to-br from-cys-sky/25 to-cys-blue/30 text-cys-frost shadow-[0_0_40px_-8px_rgba(31,159,255,0.45)] transition-transform duration-150 active:scale-[0.98] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-cys-frost hover:shadow-[0_0_48px_-6px_rgba(31,159,255,0.55)]"
     >
-      <span class="pointer-events-none relative flex items-center justify-center" aria-hidden="true">
-        <svg
-          data-icon="play"
-          class="ml-1 h-16 w-16"
-          viewBox="0 0 24 24"
-          fill="currentColor"
-          aria-hidden="true"
-        >
-          <path d="M8 5v14l11-7L8 5z"></path>
-        </svg>
-        <svg
-          data-icon="stop"
-          class="absolute hidden h-14 w-14"
-          viewBox="0 0 24 24"
-          fill="currentColor"
-          aria-hidden="true"
-        >
-          <path d="M6 6h12v12H6V6z"></path>
-        </svg>
-      </span>
+      <span
+        class="pointer-events-none max-w-[8.5rem] px-2 text-center text-base font-semibold leading-tight tracking-tight sm:text-lg"
+        data-field="tempo-marking"
+        aria-hidden="true"
+      >Moderato</span>
     </button>
 
     <div class="flex w-full flex-col gap-4">
@@ -112,6 +98,15 @@
       </div>
 
       <div class="grid gap-2">
+        <button
+          type="button"
+          data-action="start-stop"
+          aria-pressed="false"
+          touch-action="manipulation"
+          class="flex min-h-11 w-full items-center justify-center rounded-xl border border-cys-sky/50 bg-gradient-to-br from-cys-sky/20 to-cys-blue/25 py-2.5 text-sm font-semibold text-cys-frost shadow-[0_0_24px_-10px_rgba(31,159,255,0.4)] transition hover:border-cys-sky hover:shadow-[0_0_28px_-8px_rgba(31,159,255,0.5)] active:scale-[0.99] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-cys-frost"
+        >
+          <span data-field="start-stop-label">Start</span>
+        </button>
         <p class="text-center text-xs text-cys-slate">Tap tempo</p>
         <button
           type="button"

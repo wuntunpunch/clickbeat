@@ -1,4 +1,5 @@
 import { createMetronome, MAX_BPM, MIN_BPM } from './engine';
+import { bpmToTempoMarking } from './tempoMarking';
 import { createTapTempo } from './tapTempo';
 import { releaseWakeLock, requestScreenWakeLock } from './wakeLock';
 
@@ -15,6 +16,7 @@ function syncBpmDisplay(
 
 export function mountMetronome(root: HTMLElement) {
   const btnToggle = root.querySelector<HTMLButtonElement>('[data-action="toggle"]')!;
+  const btnStartStop = root.querySelector<HTMLButtonElement>('[data-action="start-stop"]')!;
   const btnMinus5 = root.querySelector<HTMLButtonElement>('[data-action="bpm-minus-5"]')!;
   const btnMinus1 = root.querySelector<HTMLButtonElement>('[data-action="bpm-minus-1"]')!;
   const btnPlus1 = root.querySelector<HTMLButtonElement>('[data-action="bpm-plus-1"]')!;
@@ -24,8 +26,8 @@ export function mountMetronome(root: HTMLElement) {
   const bpmLabel = root.querySelector<HTMLElement>('[data-field="bpm-label"]')!;
   const tapPad = root.querySelector<HTMLElement>('[data-action="tap"]')!;
   const tapHint = root.querySelector<HTMLElement>('[data-field="tap-hint"]')!;
-  const iconPlay = root.querySelector<SVGElement>('[data-icon="play"]')!;
-  const iconStop = root.querySelector<SVGElement>('[data-icon="stop"]')!;
+  const tempoMarkingEl = root.querySelector<HTMLElement>('[data-field="tempo-marking"]')!;
+  const startStopLabel = root.querySelector<HTMLElement>('[data-field="start-stop-label"]')!;
 
   const tap = createTapTempo({ minBpm: MIN_BPM, maxBpm: MAX_BPM });
 
@@ -34,18 +36,37 @@ export function mountMetronome(root: HTMLElement) {
   let bpm = engine.getBpm();
   syncBpmDisplay(bpmInput, bpmSlider, bpmLabel, bpm);
 
+  const syncTempoMarking = () => {
+    const marking = bpmToTempoMarking(bpm);
+    tempoMarkingEl.textContent = marking;
+  };
+
+  const syncToggleAria = () => {
+    const marking = bpmToTempoMarking(bpm);
+    const on = root.dataset.running === 'true';
+    const action = on ? 'Stop' : 'Start';
+    const detail = `${marking}, ${bpm} BPM`;
+    btnToggle.setAttribute('aria-label', `${action} metronome (${detail})`);
+    btnStartStop.setAttribute('aria-label', `${action} metronome (${detail})`);
+  };
+
+  syncTempoMarking();
+  syncToggleAria();
+
   const applyBpm = (next: number) => {
     engine.setBpm(next);
     bpm = engine.getBpm();
     syncBpmDisplay(bpmInput, bpmSlider, bpmLabel, bpm);
+    syncTempoMarking();
+    syncToggleAria();
   };
 
   const setRunningUi = (on: boolean) => {
     btnToggle.setAttribute('aria-pressed', on ? 'true' : 'false');
-    btnToggle.setAttribute('aria-label', on ? 'Stop metronome' : 'Start metronome');
+    btnStartStop.setAttribute('aria-pressed', on ? 'true' : 'false');
+    startStopLabel.textContent = on ? 'Stop' : 'Start';
     root.dataset.running = on ? 'true' : 'false';
-    iconPlay.classList.toggle('hidden', on);
-    iconStop.classList.toggle('hidden', !on);
+    syncToggleAria();
   };
 
   let running = false;
@@ -78,9 +99,12 @@ export function mountMetronome(root: HTMLElement) {
     wakeLock = await requestScreenWakeLock();
   };
 
-  btnToggle.addEventListener('click', () => {
+  const onToggleClick = () => {
     void toggle();
-  });
+  };
+
+  btnToggle.addEventListener('click', onToggleClick);
+  btnStartStop.addEventListener('click', onToggleClick);
 
   bpmSlider.addEventListener('input', () => {
     applyBpm(Number(bpmSlider.value));
@@ -136,7 +160,7 @@ export function mountMetronome(root: HTMLElement) {
     ) {
       return;
     }
-    if (document.activeElement === btnToggle) {
+    if (document.activeElement === btnToggle || document.activeElement === btnStartStop) {
       return;
     }
     e.preventDefault();
